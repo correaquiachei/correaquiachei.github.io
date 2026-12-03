@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Corre Aqui Achei · Grupo VIP no WhatsApp</title>
+<meta name="description" content="Ofertas selecionadas da Shopee e do Mercado Livre no seu WhatsApp. Grátis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../estilo.css">
+<style>
+main{text-align:center}
+h1{font-size:29px;margin:4px 0 12px}
+h1 em{font-style:normal;color:var(--vinho);background:linear-gradient(transparent 62%,var(--rosa) 62%)}
+.sub{font-size:15px;line-height:1.55;margin-bottom:20px}
+h2{font-size:22px;margin:32px 0 14px}
+ul{list-style:none;text-align:left;background:#fff;border-radius:20px;padding:4px 16px;box-shadow:0 4px 14px rgba(90,0,16,.08)}
+li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f6dde4;font-size:14px;line-height:1.4;align-items:center}
+li:last-child{border:0}
+li span{font-size:22px;width:28px;flex:none;text-align:center}
+.chamada{margin-top:30px;background:var(--vinho);border-radius:24px;padding:24px 18px 28px}
+.chamada h2{color:#fff;margin:0 0 18px;font-size:21px}
+.avisar{margin-top:14px;font-size:13px;font-weight:800;color:var(--vermelho)}
+</style>
+</head>
+<body>
+<main>
+  <div class="avatar"><img class="foto" src="../assets/avatar.jpg" alt=""><img class="selo" src="../assets/logo.png" alt="Corre Aqui Achei"></div>
+  <h1>Corre aqui que a gente achou <em>os melhores descontos</em> da Shopee e Mercado Livre!</h1>
+  <p class="sub">Ofertas selecionadas, cupons de verdade e produtos úteis direto no seu celular, sem centenas de notificações por dia.</p>
+  <a class="botao zap" href="#">Entrar no grupo VIP grátis</a>
+  <p class="mini">100% gratuito • Seleção diária sem spam</p>
+
+  <h2>Por que entrar?</h2>
+  <ul>
+    <li><span>🔕</span><p><b>Zero spam:</b> só o que vale a pena comprar.</p></li>
+    <li><span>⚡</span><p><b>Cupons rápidos:</b> aviso na hora, antes que esgote.</p></li>
+    <li><span>✅</span><p><b>Lojas confiáveis:</b> produtos bem avaliados de vendedores verificados.</p></li>
+  </ul>
+
+  <h2>O que você encontra lá</h2>
+  <ul>
+    <li><span>🏠</span><p><b>Casa:</b> utensílios práticos e organização.</p></li>
+    <li><span>💡</span><p><b>Produtos úteis:</b> achadinhos que facilitam o dia.</p></li>
+    <li><span>🐾</span><p><b>Pet:</b> acessórios, brinquedos e cuidados.</p></li>
+    <li><span>🎧</span><p><b>Tecnologia:</b> fones, acessórios e eletrônicos.</p></li>
+    <li><span>💄</span><p><b>Beleza:</b> skincare, maquiagem e cuidados pessoais.</p></li>
+  </ul>
+
+  <section class="chamada">
+    <h2>Os melhores achadinhos acabam rápido. Garanta sua vaga no Corre Aqui Achei!</h2>
+    <a class="botao zap" href="#">Acessar o grupo agora</a>
+  </section>
+  <footer><a href="../">Ver todos os links de produtos</a><br>• PUBLI · Os links divulgados são de afiliado.<br><a href="https://instagram.com/correaqui.achei">@correaqui.achei</a></footer>
+</main>
+<script src="../config.js"></script>
+<script>
+const link = window.CONFIG.grupoWhatsapp;
+document.querySelectorAll(".zap").forEach(a => {
+  if (link) { a.href = link; return; }
+  a.addEventListener("click", e => {
+    e.preventDefault();
+    if (!a.nextElementSibling?.classList.contains("avisar")) {
+      const p = document.createElement("p"); p.className = "avisar"; p.textContent = "O link do grupo entra em breve."; 
+      if (a.closest(".chamada")) p.style.color = "#FEBACF";
+      a.after(p);
+    }
+  });
+});
+</script>
+</body>
+</html>
