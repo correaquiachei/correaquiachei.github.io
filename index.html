@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <style>
+.convite{text-align:center;margin-top:-6px;font-size:13px}
+.convite a{color:var(--vinho);font-weight:600;text-underline-offset:3px}
 .topo h1{font-size:30px;margin-top:6px}
 .topo p{font-size:14px;margin:6px 0 18px}
 .busca{width:100%;margin-top:22px;padding:14px 18px;border-radius:999px;border:2px solid var(--rosa);background:#fff;font:600 15px Inter,sans-serif;color:var(--texto)}
@@ -28,10 +30,11 @@ h2{font-size:22px;margin:22px 0 12px}
 <body>
 <main>
   <header class="topo">
-    <div class="avatar"><img class="foto" src="assets/avatar.jpg" alt=""><img class="selo" src="assets/logo.png" alt="Corre Aqui Achei"></div>
+    <div class="avatar"><img class="foto" src="assets/perfil.jpg" alt=""><img class="selo" src="assets/logo.png" alt="Corre Aqui Achei"></div>
     <h1>Links dos achadinhos</h1>
     <p>Toque no produto para ver na loja · @correaqui.achei</p>
   </header>
+  <p class="convite"><a class="zap" target="_blank" rel="noopener" href="grupo/">💬 Receba os achadinhos no nosso grupo do WhatsApp</a></p>
   <input class="busca" id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
   <nav class="chips" id="chips" aria-label="Categorias"></nav>
   <div id="lista" aria-live="polite"></div>
@@ -40,6 +43,7 @@ h2{font-size:22px;margin:22px 0 12px}
 <script src="config.js"></script>
 <script>
 const RECENTES = 6;
+if (window.CONFIG.grupoWhatsapp) document.querySelector(".zap").href = window.CONFIG.grupoWhatsapp;
 let produtos = [], atual = "Tudo";
 const $ = id => document.getElementById(id);
 const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
