@@ -22,6 +22,7 @@ li span{font-size:22px;width:28px;flex:none;text-align:center}
 </style>
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1887489812390669&ev=PageView&noscript=1" alt=""></noscript>
 <main>
   <div class="avatar"><img class="foto" src="../assets/perfil.jpg" alt=""><img class="selo" src="../assets/logo.png" alt="Corre Aqui Achei"></div>
   <h1>Corre aqui que a gente achou <em>os melhores descontos</em> da Shopee e Mercado Livre!</h1>
@@ -53,9 +54,25 @@ li span{font-size:22px;width:28px;flex:none;text-align:center}
 </main>
 <script src="../config.js"></script>
 <script>
+/* Pixel da Meta: só nesta página. ID vem de config.js (metaPixelId). */
+(function(){
+  var id = window.CONFIG.metaPixelId;
+  if (!id) return;
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', id);
+  fbq('track', 'PageView');
+})();
+
 const link = window.CONFIG.grupoWhatsapp;
 document.querySelectorAll(".zap").forEach(a => {
-  if (link) { a.href = link; return; }
+  if (link) {
+    a.href = link;
+    // clique para entrar no grupo = evento Lead (conversão)
+    a.addEventListener("click", () => {
+      if (window.fbq) fbq("track", "Lead", { content_name: "Grupo VIP WhatsApp", content_category: a.closest(".chamada") ? "botao_final" : "botao_topo" });
+    });
+    return;
+  }
   a.addEventListener("click", e => {
     e.preventDefault();
     if (!a.nextElementSibling?.classList.contains("avisar")) {
