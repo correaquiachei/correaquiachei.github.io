@@ -42,7 +42,6 @@ h2{font-size:22px;margin:22px 0 12px}
 </main>
 <script src="config.js"></script>
 <script>
-const RECENTES = 6;
 if (window.CONFIG.grupoWhatsapp) document.querySelector(".zap").href = window.CONFIG.grupoWhatsapp;
 let produtos = [], atual = "Tudo";
 const $ = id => document.getElementById(id);
@@ -66,9 +65,8 @@ function desenhar() {
   lista.textContent = "";
   const filtrados = produtos.filter(p => norm(p.nome).includes(q) && (atual === "Tudo" || p.categoria === atual));
   if (!filtrados.length) { lista.append(el("p", "vazio", "Nenhum produto encontrado. Tente outro nome.")); return; }
-  if (q || atual !== "Tudo") { lista.append(secao(q ? "Resultado" : atual, filtrados)); return; }
-  lista.append(secao("Mais recentes", filtrados.slice(0, RECENTES)));
-  cats().forEach(c => lista.append(secao(c, produtos.filter(p => p.categoria === c))));
+  // "Tudo" = todos os produtos, do mais novo para o mais antigo (produtos.json já vem com o mais novo primeiro); categoria só filtra quando escolhida
+  lista.append(secao(q ? "Resultado" : atual === "Tudo" ? "Mais recentes" : atual, filtrados));
 }
 function cats() {
   const usadas = [...new Set(produtos.map(p => p.categoria))], ordem = window.CONFIG.categorias;
