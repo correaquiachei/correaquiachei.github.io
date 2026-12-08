@@ -3,55 +3,68 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Corre Aqui Achei · Grupo VIP no WhatsApp</title>
-<meta name="description" content="Ofertas selecionadas da Shopee e do Mercado Livre no seu WhatsApp. Grátis.">
+<meta name="description" content="Acesso às melhores promoções direto no seu WhatsApp. Grátis.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../estilo.css">
 <style>
-main{text-align:center}
-h1{font-size:29px;margin:4px 0 12px}
-h1 em{font-style:normal;color:var(--vinho);background:linear-gradient(transparent 62%,var(--rosa) 62%)}
-.sub{font-size:15px;line-height:1.55;margin-bottom:20px}
-h2{font-size:22px;margin:32px 0 14px}
-ul{list-style:none;text-align:left;background:#fff;border-radius:20px;padding:4px 16px;box-shadow:0 4px 14px rgba(90,0,16,.08)}
-li{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #f6dde4;font-size:14px;line-height:1.4;align-items:center}
-li:last-child{border:0}
-li span{font-size:22px;width:28px;flex:none;text-align:center}
-.chamada{margin-top:30px;background:var(--vinho);border-radius:24px;padding:24px 18px 28px}
-.chamada h2{color:#fff;margin:0 0 18px;font-size:21px}
+main{text-align:center;max-width:460px;padding:18px 20px 96px}
+.pilula{display:inline-block;background:var(--vinho);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 14px;border-radius:99px;margin-bottom:14px}
+.banner{display:block;width:100%;height:auto;aspect-ratio:1120/600;border-radius:20px;box-shadow:0 10px 26px rgba(90,0,16,.22)}
+h1{font-size:30px;margin:18px 0 8px;color:var(--texto)}
+h1 span{display:block;color:var(--vermelho)}
+.sub{font-size:14.5px;line-height:1.5;max-width:300px;margin:0 auto}
+.vantagens{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:18px 0}
+.vantagens li{font-size:11.5px;font-weight:600;line-height:1.3}
+.vantagens svg{display:block;width:24px;height:24px;margin:0 auto 6px;fill:none;stroke:var(--vinho);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.botao{display:flex;align-items:center;justify-content:center;gap:10px;animation:pulso 1.8s ease-in-out infinite}
+.botao svg{width:24px;height:24px;fill:#fff;flex:none}
+@keyframes pulso{50%{transform:scale(1.025)}}
+.vagas{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--vermelho);margin-top:18px;text-transform:uppercase}
 .avisar{margin-top:14px;font-size:13px;font-weight:800;color:var(--vermelho)}
+.relogio{margin-top:14px}
+.relogio p{font-size:11px;font-weight:600;opacity:.7;margin-bottom:4px}
+.relogio div{display:flex;justify-content:center;align-items:flex-start;gap:6px}
+.relogio b{display:block;font:400 22px/1.1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;min-width:34px}
+.relogio small{display:block;font-size:8.5px;letter-spacing:.1em;opacity:.55}
+.relogio i{font-style:normal;font-size:18px;opacity:.35}
+footer{margin-top:22px;font-size:11px}
+.aviso-oferta{position:fixed;left:10px;bottom:10px;display:flex;align-items:center;gap:10px;max-width:min(290px,calc(100vw - 20px));background:#fff;border-radius:16px;padding:8px 14px 8px 8px;box-shadow:0 8px 24px rgba(60,0,10,.25);text-align:left;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
+.aviso-oferta.on{opacity:1;transform:none}
+.aviso-oferta img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
+.aviso-oferta b{display:block;font-size:12.5px;line-height:1.3}
+.aviso-oferta span{display:block;font-size:11px;color:var(--vermelho);font-weight:600}
+@media(prefers-reduced-motion:reduce){.botao{animation:none}.aviso-oferta{transition:none}}
 </style>
 </head>
 <body>
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1887489812390669&ev=PageView&noscript=1" alt=""></noscript>
 <main>
-  <div class="avatar"><img class="foto" src="../assets/perfil.jpg" alt=""><img class="selo" src="../assets/logo.png" alt="Corre Aqui Achei"></div>
-  <h1>Corre aqui que a gente achou <em>os melhores descontos</em> da Shopee e Mercado Livre!</h1>
-  <p class="sub">Ofertas selecionadas, cupons de verdade e produtos úteis direto no seu celular, sem centenas de notificações por dia.</p>
-  <a class="botao zap" href="#">Entrar no grupo VIP grátis</a>
-  <p class="mini">100% gratuito • Seleção diária sem spam</p>
+  <p class="pilula">EXCLUSIVO</p>
+  <img class="banner" src="../assets/banner_grupo.jpg" width="1120" height="600" alt="Corre Aqui Achei">
+  <h1>Grupo VIP <span>Corre Aqui Achei</span></h1>
+  <p class="sub">Acesso às melhores promoções diretamente no seu WhatsApp.</p>
 
-  <h2>Por que entrar?</h2>
-  <ul>
-    <li><span>🔕</span><p><b>Zero spam:</b> só o que vale a pena comprar.</p></li>
-    <li><span>⚡</span><p><b>Cupons rápidos:</b> aviso na hora, antes que esgote.</p></li>
-    <li><span>✅</span><p><b>Lojas confiáveis:</b> produtos bem avaliados de vendedores verificados.</p></li>
+  <ul class="vantagens">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9M3 7h18v4H3zM12 7v13M12 7S10.500 3 8.500 3a2 2 0 0 0 0 4zm0 0s1.500-4 3.500-4a2 2 0 0 1 0 4z"/></svg>100% Gratuito</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.200a6.500 6.500 0 0 1 3.500 5.800"/></svg>Comunidade VIP</li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg>Ofertas Diárias</li>
   </ul>
 
-  <h2>O que você encontra lá</h2>
-  <ul>
-    <li><span>🏠</span><p><b>Casa:</b> utensílios práticos e organização.</p></li>
-    <li><span>💡</span><p><b>Produtos úteis:</b> achadinhos que facilitam o dia.</p></li>
-    <li><span>🐾</span><p><b>Pet:</b> acessórios, brinquedos e cuidados.</p></li>
-    <li><span>🎧</span><p><b>Tecnologia:</b> fones, acessórios e eletrônicos.</p></li>
-    <li><span>💄</span><p><b>Beleza:</b> skincare, maquiagem e cuidados pessoais.</p></li>
-  </ul>
+  <a class="botao zap" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.400-4.300-1.200l-.300-.200-3 .800.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100-.600.800-.800 1-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.200-.400.200-.400.700-1.300.100-.200 0-.300 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.4h-.500a1 1 0 0 0-.700.300 3 3 0 0 0-.900 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.600 4c1.700.700 2.400.8 3.200.700.500-.100 1.500-.6 1.700-1.200s.200-1.100.200-1.200-.300-.200-.5-.3z"/></svg>Entrar no grupo VIP</a>
+  <p class="vagas">⚡ Vagas limitadas</p>
 
-  <section class="chamada">
-    <h2>Os melhores achadinhos acabam rápido. Garanta sua vaga no Corre Aqui Achei!</h2>
-    <a class="botao zap" href="#">Acessar o grupo agora</a>
+  <section class="relogio" aria-label="Tempo que falta para o dia acabar">
+    <p>As ofertas de hoje não esperam: o dia acaba em</p>
+    <div>
+      <span><b id="h">00</b><small>HORAS</small></span><i>:</i>
+      <span><b id="m">00</b><small>MIN</small></span><i>:</i>
+      <span><b id="s">00</b><small>SEG</small></span>
+    </div>
   </section>
-  <footer><a href="../">Ver links de achadinhos publicados nas redes sociais</a><br>• PUBLI · Os links divulgados são de afiliado.<br><a href="https://instagram.com/correaqui.achei">@correaqui.achei</a></footer>
+
+  <footer>• PUBLI · Os links divulgados são de afiliado.<br><a href="https://instagram.com/correaqui.achei">@correaqui.achei</a></footer>
 </main>
+<div class="aviso-oferta" aria-hidden="true"><img alt=""><p><b></b><span></span></p></div>
 <script src="../config.js"></script>
 <script>
 /* Pixel da Meta: só nesta página. ID vem de config.js (metaPixelId). */
@@ -69,19 +82,55 @@ document.querySelectorAll(".zap").forEach(a => {
     a.href = link;
     // clique para entrar no grupo = evento Lead (conversão)
     a.addEventListener("click", () => {
-      if (window.fbq) fbq("track", "Lead", { content_name: "Grupo VIP WhatsApp", content_category: a.closest(".chamada") ? "botao_final" : "botao_topo" });
+      if (window.fbq) fbq("track", "Lead", { content_name: "Grupo VIP WhatsApp", content_category: "botao_topo" });
     });
     return;
   }
   a.addEventListener("click", e => {
     e.preventDefault();
     if (!a.nextElementSibling?.classList.contains("avisar")) {
-      const p = document.createElement("p"); p.className = "avisar"; p.textContent = "O link do grupo entra em breve."; 
-      if (a.closest(".chamada")) p.style.color = "#FEBACF";
+      const p = document.createElement("p"); p.className = "avisar"; p.textContent = "O link do grupo entra em breve.";
       a.after(p);
     }
   });
 });
+
+/* Contador: tempo real que falta para a meia-noite no relógio do visitante. */
+function relogio(){
+  const agora = new Date(), fim = new Date(agora); fim.setHours(24, 0, 0, 0);
+  const t = Math.max(0, Math.floor((fim - agora) / 1000));
+  [["h", Math.floor(t / 3600)], ["m", Math.floor(t / 60) % 60], ["s", t % 60]]
+    .forEach(([id, v]) => document.getElementById(id).textContent = String(v).padStart(2, "0"));
+}
+relogio(); setInterval(relogio, 1000);
+
+/* Notificações: ofertas que já saíram no grupo (lista fixa, roda sozinha).
+   Para trocar: nome, % de desconto e foto 120x120 em assets/grupo/. */
+const OFERTAS = [
+  ["Jogo de panelas 10 peças", 49, "panelas-10-pecas-marfim"],
+  ["Torneira gourmet", 61, "torneira-gourmet"],
+  ["Air fryer digital 4,3L", 40, "air-fryer-extream-4l"],
+  ["Organizador de maquiagem", 45, "organizador-maquiagem-giratorio"],
+  ["Mop com balde centrífuga", 50, "mop-balde-centrifuga-inox"],
+  ["Potes de vidro herméticos", 55, "potes-vidro-bambu-epsilon"],
+  ["Garrafa térmica 950ml", 29, "garrafa-termica-prisma"],
+  ["Aspirador vertical 2 em 1", 44, "aspirador-vertical-gaabor"]
+];
+const aviso = document.querySelector(".aviso-oferta");
+let vez = Math.floor(Math.random() * OFERTAS.length);
+function mostrar(){
+  const [nome, off, foto] = OFERTAS[vez++ % OFERTAS.length];
+  const img = aviso.querySelector("img");
+  img.onload = () => {
+    aviso.querySelector("b").textContent = "🔥 " + nome;
+    aviso.querySelector("span").textContent = "Já saiu no grupo com " + off + "% OFF";
+    aviso.classList.add("on");
+    setTimeout(() => { aviso.classList.remove("on"); setTimeout(mostrar, 5000); }, 4500);
+  };
+  img.onerror = () => setTimeout(mostrar, 5000);
+  img.src = "../assets/grupo/" + foto + ".jpg";
+}
+setTimeout(mostrar, 3000);
 </script>
 </body>
 </html>
