@@ -9,30 +9,40 @@
 <style>
 main{text-align:center;max-width:460px;padding:18px 20px 96px}
 .pilula{display:inline-block;background:var(--vinho);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 14px;border-radius:99px;margin-bottom:14px}
-.banner{display:block;width:100%;height:auto;aspect-ratio:1120/600;border-radius:20px;box-shadow:0 10px 26px rgba(90,0,16,.22)}
-h1{font-size:30px;margin:18px 0 8px;color:var(--texto)}
+.avatar{width:112px;margin:0 auto 26px}
+.avatar .foto{width:112px;height:112px;border-width:4px}
+.avatar .selo{width:78px;bottom:-20px}
+h1{font-size:30px;margin:14px 0 8px;color:var(--texto)}
 .sub{font-size:14.5px;line-height:1.5;max-width:300px;margin:0 auto}
+.vant{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .vantagens{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;list-style:none;margin:18px 0}
 .vantagens li{font-size:11.5px;font-weight:600;line-height:1.3}
 .vantagens svg{display:block;width:24px;height:24px;margin:0 auto 6px;fill:none;stroke:var(--vinho);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.botao{display:flex;align-items:center;justify-content:center;gap:10px;animation:pulso 1.8s ease-in-out infinite}
+.botao{display:flex;align-items:center;justify-content:center;gap:8px;padding-left:10px;padding-right:10px;white-space:nowrap;font-size:clamp(13px,3.9vw,17px);animation:pulso 1.8s ease-in-out infinite}
 .botao svg{width:24px;height:24px;fill:#fff;flex:none}
 @keyframes pulso{50%{transform:scale(1.025)}}
-.vagas{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--vermelho);margin-top:18px;text-transform:uppercase}
+.toque{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:800;color:var(--vinho);margin-bottom:8px}
+.toque svg{width:18px;height:18px;fill:none;stroke:var(--vinho);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:seta 1s ease-in-out infinite}
+@keyframes seta{50%{transform:translateY(4px)}}
+.ofertas{margin-top:20px;text-align:left}
+.ofertas h2{font:800 12px/1 Inter,sans-serif;letter-spacing:.08em;color:var(--vermelho);text-transform:uppercase;margin:0 0 8px 2px}
+.ofertas .linha{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none}
+.ofertas .linha::-webkit-scrollbar{display:none}
+.oferta{flex:0 0 92px;scroll-snap-align:start;position:relative;background:#fff;border-radius:14px;padding:5px 5px 7px;box-shadow:0 3px 10px rgba(90,0,16,.10);color:inherit;text-decoration:none}
+.oferta img{display:block;width:82px;height:82px;border-radius:10px;object-fit:cover}
+.oferta em{position:absolute;top:9px;left:9px;background:var(--vermelho);color:#fff;font:800 11px/1 Inter,sans-serif;font-style:normal;padding:4px 6px;border-radius:7px}
+.oferta small{display:block;font-size:9px;font-weight:800;letter-spacing:.06em;color:var(--rosa-texto);text-transform:uppercase;margin-top:6px}
+.oferta span{display:block;font-size:11px;font-weight:600;line-height:1.25;margin-top:2px}
+.garanta{display:inline-block;margin-top:6px;padding:6px 10px;font-size:14px;font-weight:800;color:var(--vinho);text-decoration:underline;text-underline-offset:3px}
+.vagas{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--vermelho);margin-top:16px;text-transform:uppercase}
 .avisar{margin-top:14px;font-size:13px;font-weight:800;color:var(--vermelho)}
-.relogio{margin-top:14px}
-.relogio p{font-size:11px;font-weight:600;opacity:.7;margin-bottom:4px}
-.relogio div{display:flex;justify-content:center;align-items:flex-start;gap:6px}
-.relogio b{display:block;font:400 22px/1.1 Anton,Impact,sans-serif;font-variant-numeric:tabular-nums;min-width:34px}
-.relogio small{display:block;font-size:8.5px;letter-spacing:.1em;opacity:.55}
-.relogio i{font-style:normal;font-size:18px;opacity:.35}
 footer{margin-top:22px;font-size:11px}
 .aviso-oferta{position:fixed;left:10px;bottom:10px;display:flex;align-items:center;gap:10px;max-width:min(290px,calc(100vw - 20px));background:#fff;border-radius:16px;padding:8px 14px 8px 8px;box-shadow:0 8px 24px rgba(60,0,10,.25);text-align:left;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .35s;pointer-events:none}
 .aviso-oferta.on{opacity:1;transform:none}
 .aviso-oferta img{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none}
 .aviso-oferta b{display:block;font-size:12.5px;line-height:1.3}
 .aviso-oferta span{display:block;font-size:11px;color:var(--vermelho);font-weight:600}
-@media(prefers-reduced-motion:reduce){.botao{animation:none}.aviso-oferta{transition:none}}
+@media(prefers-reduced-motion:reduce){.botao,.toque svg{animation:none}.aviso-oferta{transition:none}}
 </style>
 <!-- Contentsquare -->
 <script src="https://t.contentsquare.net/uxa/0854069225b1a.js" defer></script>
@@ -41,28 +51,31 @@ footer{margin-top:22px;font-size:11px}
 <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1887489812390669&ev=PageView&noscript=1" alt=""></noscript>
 <main>
   <p class="pilula">EXCLUSIVO</p>
-  <img class="banner" src="../assets/banner_grupo.jpg" width="1120" height="600" alt="Corre Aqui Achei">
-  <h1>Grupo VIP</h1>
-  <p class="sub">Acesso às melhores promoções diretamente no seu WhatsApp.</p>
-  <p class="sub" style="margin-top:6px;opacity:.85">Produtos para casa, cozinha, skincare, fitness, roupas e utilidades.</p>
+  <div class="avatar"><img class="foto" src="../assets/perfil.jpg" width="112" height="112" alt=""><img class="selo" src="../assets/logo.png" alt="Corre Aqui Achei"></div>
+  <h1>Entre no grupo VIP</h1>
+  <p class="sub">Acesso às melhores promoções e cupons diretamente no seu WhatsApp.</p>
 
-  <ul class="vantagens">
+  <a class="vant zap" href="#" data-origem="vantagens" aria-label="Entrar no grupo VIP"><ul class="vantagens">
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v9h16v-9M3 7h18v4H3zM12 7v13M12 7S10.500 3 8.500 3a2 2 0 0 0 0 4zm0 0s1.500-4 3.500-4a2 2 0 0 1 0 4z"/></svg>100% Gratuito</li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20a6.500 6.500 0 0 1 13 0M16 4.800a3.500 3.500 0 0 1 0 6.400M18 14.200a6.500 6.500 0 0 1 3.500 5.800"/></svg>Comunidade VIP</li>
     <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6zM8.500 10V7a3.500 3.500 0 0 1 7 0v3"/></svg>Ofertas Diárias</li>
-  </ul>
+  </ul></a>
 
-  <a class="botao zap" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.400-4.300-1.200l-.300-.200-3 .800.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100-.600.800-.800 1-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.200-.400.200-.400.700-1.300.100-.200 0-.300 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.4h-.500a1 1 0 0 0-.700.300 3 3 0 0 0-.900 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.600 4c1.700.700 2.400.8 3.200.700.500-.100 1.500-.6 1.700-1.200s.200-1.100.200-1.200-.300-.200-.5-.3z"/></svg>Entrar no grupo VIP</a>
-  <p class="vagas">⚡ Vagas limitadas</p>
-
-  <section class="relogio" aria-label="Tempo que falta para o dia acabar">
-    <p>As ofertas de hoje não esperam: o dia acaba em</p>
-    <div>
-      <span><b id="h">00</b><small>HORAS</small></span><i>:</i>
-      <span><b id="m">00</b><small>MIN</small></span><i>:</i>
-      <span><b id="s">00</b><small>SEG</small></span>
+  <p class="toque">Toque e entre grátis<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></p>
+  <a class="botao zap" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200c-1.500 0-3-.400-4.300-1.200l-.300-.200-3 .800.800-2.900-.200-.300A8.200 8.200 0 1 1 12 20.200zm4.500-6.100c-.200-.100-1.500-.700-1.700-.800s-.400-.100-.600.100-.600.800-.800 1-.300.200-.500.100a6.700 6.700 0 0 1-3.300-2.900c-.200-.400.200-.400.700-1.300.100-.200 0-.300 0-.400l-.800-1.800c-.200-.500-.400-.400-.600-.4h-.500a1 1 0 0 0-.700.300 3 3 0 0 0-.900 2.200c0 1.300.900 2.500 1.100 2.700s1.900 2.900 4.600 4c1.700.700 2.400.8 3.200.700.500-.100 1.500-.6 1.700-1.200s.200-1.100.200-1.200-.300-.200-.5-.3z"/></svg>Entrar no grupo de promoções</a>
+  <section class="ofertas" aria-label="Ofertas que já saíram no grupo">
+    <h2>🔥 Ofertas que já saíram no grupo</h2>
+    <div class="linha">
+      <a class="oferta zap" href="#" data-origem="oferta"><img src="../assets/grupo/mixer-eletrico-bebidas.jpg" width="82" height="82" alt="" loading="lazy"><em>-79%</em><small>Utilidades</small><span>Mini mixer de bebidas</span></a>
+      <a class="oferta zap" href="#" data-origem="oferta"><img src="../assets/grupo/medicube-pdrn-eye-cream.jpg" width="82" height="82" alt="" loading="lazy"><em>-50%</em><small>Beleza</small><span>Medicube PDRN creme para olhos</span></a>
+      <a class="oferta zap" href="#" data-origem="oferta"><img src="../assets/grupo/escorredor-rack-aco-preto.jpg" width="82" height="82" alt="" loading="lazy"><em>-66%</em><small>Casa</small><span>Escorredor de louças rack aço</span></a>
+      <a class="oferta zap" href="#" data-origem="oferta"><img src="../assets/grupo/fone-aiwa-hp02b.jpg" width="82" height="82" alt="" loading="lazy"><em>-70%</em><small>Tecnologia</small><span>Fone AIWA Bluetooth</span></a>
+      <a class="oferta zap" href="#" data-origem="oferta"><img src="../assets/grupo/luminaria-retro-mesa-recarregavel.jpg" width="82" height="82" alt="" loading="lazy"><em>-56%</em><small>Decoração</small><span>Luminária retrô recarregável</span></a>
     </div>
   </section>
+  <p class="vagas">⚡ Vagas limitadas</p>
+  <a class="garanta zap" href="#" data-origem="garanta_vaga">Garanta sua vaga →</a>
+
 
   <footer>• PUBLI · Os links divulgados são de afiliado.<br><a href="https://instagram.com/correaqui.achei">@correaqui.achei</a></footer>
 </main>
@@ -84,27 +97,18 @@ document.querySelectorAll(".zap").forEach(a => {
     a.href = link;
     // clique para entrar no grupo = evento Lead (conversão)
     a.addEventListener("click", () => {
-      if (window.fbq) fbq("track", "Lead", { content_name: "Grupo VIP WhatsApp", content_category: "botao_topo" });
+      if (window.fbq) fbq("track", "Lead", { content_name: "Grupo VIP WhatsApp", content_category: a.dataset.origem || "botao_topo" });
     });
     return;
   }
   a.addEventListener("click", e => {
     e.preventDefault();
-    if (!a.nextElementSibling?.classList.contains("avisar")) {
+    if (a.classList.contains("botao") && !a.nextElementSibling?.classList.contains("avisar")) {
       const p = document.createElement("p"); p.className = "avisar"; p.textContent = "O link do grupo entra em breve.";
       a.after(p);
     }
   });
 });
-
-/* Contador: tempo real que falta para a meia-noite no relógio do visitante. */
-function relogio(){
-  const agora = new Date(), fim = new Date(agora); fim.setHours(24, 0, 0, 0);
-  const t = Math.max(0, Math.floor((fim - agora) / 1000));
-  [["h", Math.floor(t / 3600)], ["m", Math.floor(t / 60) % 60], ["s", t % 60]]
-    .forEach(([id, v]) => document.getElementById(id).textContent = String(v).padStart(2, "0"));
-}
-relogio(); setInterval(relogio, 1000);
 
 /* Notificações: ofertas que já saíram no grupo (lista fixa, roda sozinha).
    Para trocar: nome, % de desconto e foto 120x120 em assets/grupo/. */
